@@ -20,7 +20,7 @@ DB_PATH = DATA_DIR / "contabilidad_taller.db"
 SCHEMA = """
 PRAGMA foreign_keys = ON;
 
-CREATE TABLE IF NOT EXISTS company (
+CREATE TABLE IF NOT EXISTS "" (
     id INTEGER PRIMARY KEY CHECK (id = 1),
     name TEXT NOT NULL,
     tax_id TEXT,
@@ -29,7 +29,7 @@ CREATE TABLE IF NOT EXISTS company (
     created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
-CREATE TABLE IF NOT EXISTS accounts (
+CREATE TABLE IF NOT EXISTS "" (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     code TEXT NOT NULL UNIQUE,
     name TEXT NOT NULL,
@@ -42,7 +42,7 @@ CREATE TABLE IF NOT EXISTS accounts (
     FOREIGN KEY (parent_id) REFERENCES accounts(id)
 );
 
-CREATE TABLE IF NOT EXISTS third_parties (
+CREATE TABLE IF NOT EXISTS "" (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     name TEXT NOT NULL,
     document_type TEXT,
@@ -53,7 +53,7 @@ CREATE TABLE IF NOT EXISTS third_parties (
     notes TEXT
 );
 
-CREATE TABLE IF NOT EXISTS import_batches (
+CREATE TABLE IF NOT EXISTS "" (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     source_file TEXT NOT NULL,
     imported_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
@@ -62,7 +62,7 @@ CREATE TABLE IF NOT EXISTS import_batches (
     notes TEXT
 );
 
-CREATE TABLE IF NOT EXISTS import_rows (
+CREATE TABLE IF NOT EXISTS "" (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     batch_id INTEGER NOT NULL,
     sheet_name TEXT NOT NULL,
@@ -75,7 +75,7 @@ CREATE TABLE IF NOT EXISTS import_rows (
     UNIQUE (batch_id, sheet_name, source_row)
 );
 
-CREATE TABLE IF NOT EXISTS vouchers (
+CREATE TABLE IF NOT EXISTS "" (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     voucher_number TEXT NOT NULL,
     voucher_type TEXT NOT NULL,
@@ -88,7 +88,7 @@ CREATE TABLE IF NOT EXISTS vouchers (
     FOREIGN KEY (source_batch_id) REFERENCES import_batches(id)
 );
 
-CREATE TABLE IF NOT EXISTS journal_lines (
+CREATE TABLE IF NOT EXISTS "" (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     voucher_id INTEGER NOT NULL,
     line_number INTEGER NOT NULL,
@@ -109,7 +109,7 @@ CREATE TABLE IF NOT EXISTS journal_lines (
     )
 );
 
-CREATE TABLE IF NOT EXISTS support_documents (
+CREATE TABLE IF NOT EXISTS "" (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     voucher_id INTEGER,
     document_type TEXT,
@@ -123,7 +123,7 @@ CREATE TABLE IF NOT EXISTS support_documents (
     FOREIGN KEY (third_party_id) REFERENCES third_parties(id)
 );
 
-CREATE TABLE IF NOT EXISTS products (
+CREATE TABLE IF NOT EXISTS "" (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     reference TEXT NOT NULL,
     size TEXT,
@@ -131,7 +131,7 @@ CREATE TABLE IF NOT EXISTS products (
     is_active INTEGER NOT NULL DEFAULT 1 CHECK (is_active IN (0, 1))
 );
 
-CREATE TABLE IF NOT EXISTS cost_items (
+CREATE TABLE IF NOT EXISTS "" (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     product_id INTEGER NOT NULL,
     item_type TEXT NOT NULL CHECK (item_type IN ('material', 'operation')),
@@ -146,9 +146,9 @@ CREATE TABLE IF NOT EXISTS cost_items (
     FOREIGN KEY (support_id) REFERENCES support_documents(id)
 );
 
-CREATE INDEX IF NOT EXISTS idx_vouchers_date ON vouchers(voucher_date);
-CREATE INDEX IF NOT EXISTS idx_journal_lines_account ON journal_lines(account_id);
-CREATE INDEX IF NOT EXISTS idx_import_rows_status ON import_rows(status);
+CREATE INDEX IF NOT EXISTS "";
+CREATE INDEX IF NOT EXISTS "";
+CREATE INDEX IF NOT EXISTS "";
 """
 
 
@@ -165,7 +165,7 @@ def get_connection():
             carpeta_base = Path(__file__).resolve().parent
 
         base_inicial = (
-            carpeta_base / "data" / "contabilidad_taller.db"
+            carpeta_base / "data" / ""
         )
 
         if base_inicial.exists():
