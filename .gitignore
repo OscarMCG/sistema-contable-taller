@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+
+# PyInstaller
+build/
+dist/
+*.spec
+
+# Base de datos
+*.db
+*.sqlite
+*.sqlite3
+
+# Instaladores
+Output/
+instalador/
+*.exe
+
+# Entorno
+.env
