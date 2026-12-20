@@ -97,9 +97,9 @@ class LibroMayor(QWidget):
                 jl.description,
                 jl.debit_cop,
                 jl.credit_cop
-            FROM journal_lines AS jl
-            INNER JOIN vouchers AS v
-                ON jl.voucher_id = v.id
+            FROM "" AS jl
+            INNER JOIN "" AS v
+                ON jl."" = v.id
             WHERE jl.account_id = ?
               AND v.status = 'posted'
             ORDER BY v.voucher_date, v.id, jl.line_number
